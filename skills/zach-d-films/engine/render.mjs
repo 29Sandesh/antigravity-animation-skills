@@ -22,7 +22,9 @@ const port = server.address().port;
 
 // GL=swiftshader forces software WebGL (slow, but works on machines without a usable GPU)
 const GL = process.env.GL === 'swiftshader' ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : ['--enable-gpu'];
-const browser = await chromium.launch({ args: [...GL, '--ignore-gpu-blocklist'] });
+// On Windows use the installed Chrome (or BROWSER=msedge / BROWSER=bundled)
+const BR = process.env.BROWSER || (process.platform === 'win32' ? 'chrome' : 'bundled');
+const browser = await chromium.launch({ ...(BR === 'bundled' ? {} : { channel: BR }), args: [...GL, '--ignore-gpu-blocklist'] });
 const page = await browser.newPage({ viewport: { width: 720, height: 1280 } });
 page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text()); });
 page.on('pageerror', e => console.log('[pageerror]', e.message));
