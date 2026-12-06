@@ -33,6 +33,8 @@ See them moving: **[novitckii.com/resources/animation-styles](https://novitckii.
 
 You need macOS or Linux with **ffmpeg**, **Node.js 18+** and **Python 3.9+**.
 
+On **Windows**, `/zach-d-films` has its own PowerShell setup (`kit\setup.ps1`, see the "On Windows" section of its `SKILL.md`), and the quick skills have been run from Git Bash. The rest is only tested on macOS and Linux.
+
 ```bash
 brew install ffmpeg node        # if you don't have them
 git clone https://github.com/artemnovitckii/claude-animation-skills.git ~/claude-animation-skills
@@ -99,7 +101,7 @@ To add a quick skill, copy a folder like `skills/graph`, change `template.html` 
 - [HyperFrames](https://github.com/heygen-com/hyperframes) by HeyGen renders the quick skills.
 - [three.js](https://threejs.org) draws the 3D, [GSAP](https://gsap.com) drives the 2D animation and [Playwright](https://playwright.dev) runs the engines' headless Chrome. They are installed at setup, not included here.
 - The free voice is [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) and the word timings come from NVIDIA's Parakeet through [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx). The models are downloaded at setup, not included here.
-- The fonts are Inter, Inter Tight, Poppins, JetBrains Mono, Montserrat and Lora, all under the SIL Open Font License.
+- The fonts are Inter, Inter Tight, Poppins, JetBrains Mono, Montserrat and Lora, all under the SIL Open Font License 1.1 (see the `OFL-*.txt` files in `kit/fonts`).
 - `/zach-d-films` is named after the style of short it makes. It isn't affiliated with Zack D. Films.
 
 Made by [Artem Novitckii](https://novitckii.com). MIT licensed.
