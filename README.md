@@ -96,6 +96,10 @@ kit/setup.sh                    one-time setup
 
 To add a quick skill, copy a folder like `skills/graph`, change `template.html` (read the spec from `const SPEC = __SPEC__`) and its `DEFAULTS` in `build.py`, then run `./install.sh` again.
 
+## Community add-ons
+
+- [castfig](https://github.com/BarakBurger/castfig) by BarakBurger gives `/stick-figure` more than one body: builds, outfits, hairstyles, beards, glasses, animals and pets, on top of the same rig. It loads after `chars.js` and changes nothing else. A 3D version for `/zach-d-films` comes with it.
+
 ## Credits
 
 - [HyperFrames](https://github.com/heygen-com/hyperframes) by HeyGen renders the quick skills.
