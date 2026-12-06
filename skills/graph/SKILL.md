@@ -1,4 +1,4 @@
----
+﻿---
 name: graph
 description: Makes a minimal line-graph animation for a reel. A smooth black line draws itself on white (or white on black) while one big number counts up with the tip, then lands on the final value. Use when the user runs /graph or asks for a growth chart, a "0 to 100K" number animation or an animated stat.
 ---
@@ -18,7 +18,7 @@ description: Makes a minimal line-graph animation for a reel. A smooth black lin
 ```
 
 ## First use
-This skill's folder is the "Base directory" Claude Code shows when it loads it.
+This skill's folder is the "Base directory" Google Antigravity shows when it loads it.
 ```bash
 SKILL_DIR="<base directory of this skill>"
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")

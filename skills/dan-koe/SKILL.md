@@ -1,4 +1,4 @@
----
+﻿---
 name: dan-koe
 description: Makes Dan Koe style minimal black-and-white line art for a reel. One white dot on pure black grows into a hairline tree that splits in two at every step, the tips light up, a pulse ring and sparks go off, and one quiet lowercase line swaps to a second. Use when the user runs /dan-koe or asks for Dan Koe style visuals, calm black and white motion graphics about choices, habits or compounding, or line art with one moving dot.
 ---
@@ -17,7 +17,7 @@ description: Makes Dan Koe style minimal black-and-white line art for a reel. On
 ```
 
 ## First use
-This skill's folder is the "Base directory" Claude Code shows when it loads it.
+This skill's folder is the "Base directory" Google Antigravity shows when it loads it.
 ```bash
 SKILL_DIR="<base directory of this skill>"
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")

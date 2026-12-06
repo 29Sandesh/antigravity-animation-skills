@@ -1,4 +1,4 @@
----
+﻿---
 name: breakdown
 description: Makes a 3D exploded-view animation for a reel. A phone floats on a dark studio backdrop, comes apart layer by layer (glass, screen, frame, board and battery, back), and each part gets a thin leader line and a label. Use when the user runs /breakdown or asks for an exploded view, a "what's inside" teardown or a labelled 3D breakdown of a device.
 ---
@@ -18,7 +18,7 @@ description: Makes a 3D exploded-view animation for a reel. A phone floats on a 
 ```
 
 ## First use
-This skill's folder is the "Base directory" Claude Code shows when it loads it.
+This skill's folder is the "Base directory" Google Antigravity shows when it loads it.
 ```bash
 SKILL_DIR="<base directory of this skill>"
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")

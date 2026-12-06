@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 # Build a stick-figure reel end to end: voice -> word timings -> music + SFX -> picture -> <reel>/<name>.mp4
 #   make.sh <reel-folder> [kokoro | elevenlabs | path/to/voiceover.mp3]
 # Examples:

@@ -1,4 +1,4 @@
----
+﻿---
 name: kurzgesagt
 description: Makes a Kurzgesagt style flat-vector space explainer shot for a reel. Deep navy-purple space with twinkling stars, flat planets lit from one side with a dark crescent and a soft glow, bright rounded label tags and a white caption low in the frame. The built-in scene stacks all seven planets, to scale, between Earth and the Moon at its farthest. Use when the user runs /kurzgesagt or asks for a Kurzgesagt-style animation, a flat vector space or science explainer shot, or a planets-to-scale visual.
 ---
@@ -19,7 +19,7 @@ description: Makes a Kurzgesagt style flat-vector space explainer shot for a ree
 ```
 
 ## First use
-This skill's folder is the "Base directory" Claude Code shows when it loads it.
+This skill's folder is the "Base directory" Google Antigravity shows when it loads it.
 ```bash
 SKILL_DIR="<base directory of this skill>"
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")

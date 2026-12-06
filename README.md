@@ -1,6 +1,6 @@
-# Claude animation skills
+﻿# Antigravity animation skills
 
-Skills for Claude Code that make animations for reels, with no footage needed. You type `/map-route home to the gym, 2.8 km` and Claude writes the spec, renders the animation on your own computer and checks it against Instagram's safe area.
+Skills for Google Antigravity that make animations for reels, with no footage needed. You type `/map-route home to the gym, 2.8 km` and Antigravity writes the spec, renders the animation on your own computer and checks it against Instagram's safe area.
 
 ![The six skills, one frame each](docs/skills.jpg)
 
@@ -37,11 +37,11 @@ On **Windows**, `/zach-d-films` has its own PowerShell setup (`kit\setup.ps1`, s
 
 ```bash
 brew install ffmpeg node        # if you don't have them
-git clone https://github.com/artemnovitckii/claude-animation-skills.git ~/claude-animation-skills
-cd ~/claude-animation-skills && ./install.sh
+git clone https://github.com/artemnovitckii/Antigravity-animation-skills.git ~/Antigravity-animation-skills
+cd ~/Antigravity-animation-skills && ./install.sh
 ```
 
-`install.sh` links every skill into `~/.claude/skills/` (so they show up as `/graph`, `/map-route` and so on) and runs the one-time setup. The setup installs three.js and Playwright into `kit/node_modules`, fetches GSAP and warms up HyperFrames.
+`install.sh` links every skill into `~/.gemini/config/skills/` (so they show up as `/graph`, `/map-route` and so on) and runs the one-time setup. The setup installs three.js and Playwright into `kit/node_modules`, fetches GSAP and warms up HyperFrames.
 
 `/stick-figure` and `/zach-d-films` also need a free voice and word timings. They run on your computer, with no API key, and need about 1 GB of models, downloaded once. The voice needs Python 3.10 to 3.13 (macOS's own `python3` is 3.9, so `brew install python@3.12` if you have nothing newer; the setup finds it):
 
@@ -53,16 +53,16 @@ If IPv6 stalls on your network, the setup notices and downloads over IPv4 instea
 
 To update later, run `git pull && ./install.sh`.
 
-**It's also packaged as a Claude Code plugin.** Run these inside Claude Code:
+**It's also packaged as a Google Antigravity plugin.** Run these inside Google Antigravity:
 ```
-/plugin marketplace add artemnovitckii/claude-animation-skills
-/plugin install animation-skills@claude-animation-skills
+/plugin marketplace add artemnovitckii/Antigravity-animation-skills
+/plugin install animation-skills@Antigravity-animation-skills
 ```
 Plugin skills are namespaced (`/animation-skills:graph`). The git clone above is the route tested end to end.
 
 ## Use
 
-Open Claude Code anywhere and ask:
+Open Google Antigravity anywhere and ask:
 
 ```
 /graph 0 to 100K followers in 9 months: 1.2K, 2.1K, 3.4K, 5K, 9K, 24K, 51K, 78K, 100K
@@ -77,14 +77,14 @@ Open Claude Code anywhere and ask:
 /dan-koe one choice, then the next
 ```
 
-**The quick ones** (`/graph`, `/minimalistic-graphics`, `/map-route`, `/breakdown`, `/dan-koe`, `/kurzgesagt`, `/low-poly`, `/minecraft`) work from a small JSON spec. Claude writes `name.graph.json`, runs the skill's `build.py`, and you get `name.graph.mp4` (1080x1920, 30 fps) plus `name.graph.sheet.jpg`, a contact sheet with Instagram's safe area marked. The 2D ones render in about 10 seconds, the 3D ones in about 1.5 minutes.
+**The quick ones** (`/graph`, `/minimalistic-graphics`, `/map-route`, `/breakdown`, `/dan-koe`, `/kurzgesagt`, `/low-poly`, `/minecraft`) work from a small JSON spec. Antigravity writes `name.graph.json`, runs the skill's `build.py`, and you get `name.graph.mp4` (1080x1920, 30 fps) plus `name.graph.sheet.jpg`, a contact sheet with Instagram's safe area marked. The 2D ones render in about 10 seconds, the 3D ones in about 1.5 minutes.
 
-**The two engines** (`/stick-figure`, `/zach-d-films`, also called `/zach-3d-films`) are full explainer reels. Claude copies the example project, writes the script with you, makes or takes the voiceover, times every caption to it, writes the shots in code, checks stills, and renders. Plan on a working session, not one command.
+**The two engines** (`/stick-figure`, `/zach-d-films`, also called `/zach-3d-films`) are full explainer reels. Antigravity copies the example project, writes the script with you, makes or takes the voiceover, times every caption to it, writes the shots in code, checks stills, and renders. Plan on a working session, not one command.
 
 ## How it's built
 
 ```
-skills/<name>/SKILL.md          what Claude follows: steps, the spec, taste rules
+skills/<name>/SKILL.md          what Antigravity follows: steps, the spec, taste rules
 skills/<name>/build.py          spec.json -> template.html -> HyperFrames -> mp4   (all the quick skills)
 skills/<name>/template.html     the animation (GSAP, or three.js for the 3D ones)
 skills/stick-figure/engine/     canvas engine, voice + timing tools, make.sh, and the pirate reel as the template

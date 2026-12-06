@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 # One-time setup for the animation skills: checks ffmpeg and Node, installs three.js + Playwright into kit/node_modules,
 # fetches GSAP and warms up HyperFrames. Safe to run again.
 #   bash kit/setup.sh            # enough for every quick skill and the two engines' pictures
