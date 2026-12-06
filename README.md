@@ -1,4 +1,4 @@
-﻿# Antigravity animation skills
+﻿# Antigravity Animation Skills — Viral 3D & Stickman Video Free Skill
 
 Skills for Google Antigravity that make animations for reels, with no footage needed. You type `/map-route home to the gym, 2.8 km` and Antigravity writes the spec, renders the animation on your own computer and checks it against Instagram's safe area.
 
