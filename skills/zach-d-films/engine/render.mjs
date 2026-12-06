@@ -22,9 +22,15 @@ const port = server.address().port;
 
 // GL=swiftshader forces software WebGL (slow, but works on machines without a usable GPU)
 const GL = process.env.GL === 'swiftshader' ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : ['--enable-gpu'];
-// On Windows use the installed Chrome (or BROWSER=msedge / BROWSER=bundled)
-const BR = process.env.BROWSER || (process.platform === 'win32' ? 'chrome' : 'bundled');
-const browser = await chromium.launch({ ...(BR === 'bundled' ? {} : { channel: BR }), args: [...GL, '--ignore-gpu-blocklist'] });
+// On Windows use the installed Chrome, falling back to Playwright's Chromium when it isn't there.
+// ANIM_BROWSER=msedge / chrome / bundled picks one (not BROWSER: many Linux shells already set that to e.g. firefox).
+const BR = process.env.ANIM_BROWSER || (process.platform === 'win32' ? 'chrome' : 'bundled');
+const launch = br => chromium.launch({ ...(br === 'bundled' ? {} : { channel: br }), args: [...GL, '--ignore-gpu-blocklist'] });
+const browser = await launch(BR).catch(e => {
+  if (process.env.ANIM_BROWSER || BR === 'bundled') throw e;
+  console.log(`[render] could not start ${BR}; using Playwright's Chromium`);
+  return launch('bundled');
+});
 const page = await browser.newPage({ viewport: { width: 720, height: 1280 } });
 page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text()); });
 page.on('pageerror', e => console.log('[pageerror]', e.message));
