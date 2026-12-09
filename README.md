@@ -2,6 +2,16 @@
 
 Skills for Google Antigravity that make animations for reels, with no footage needed. You type `/map-route home to the gym, 2.8 km` and Antigravity writes the spec, renders the animation on your own computer and checks it against Instagram's safe area.
 
+## 🎬 60-Second Demo Video (Rendered Locally)
+
+Watch a full **60-second vertical demo** combining `/zach-d-films` (3D physics/impact explainer) and `/stick-figure` (pirate eye-patch story) rendered completely from code with voiceover, music, SFX, and synced captions:
+
+<p align="center">
+  <a href="docs/demo/antigravity-animation-60s.mp4"><img src="docs/demo/antigravity-animation-preview.gif" alt="60-second Antigravity Animation Skills demo preview (click to watch full video with sound)" width="320"></a>
+</p>
+
+**[▶ Watch the full 60s Demo Video with sound (antigravity-animation-60s.mp4)](docs/demo/antigravity-animation-60s.mp4)**
+
 ![The six skills, one frame each](docs/skills.jpg)
 
 | Skill | What it makes | Try it with |
