@@ -3,7 +3,7 @@
 # and runs the one-time kit setup. Re-run it after a git pull to pick up new skills.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DEST="${CLAUDE_SKILLS_DIR:-$HOME/.gemini/skills}"
+DEST="${ANTIGRAVITY_SKILLS_DIR:-${CLAUDE_SKILLS_DIR:-$HOME/.gemini/config/skills}}"
 mkdir -p "$DEST"
 for d in "$ROOT"/skills/*/; do
   name=$(basename "$d")

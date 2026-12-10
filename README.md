@@ -1,6 +1,6 @@
-﻿# Antigravity Animation Skills — Viral 3D & Stickman Video Free Skill
+﻿# Antigravity Animation & Pro Video Editing Skills
 
-Skills for Google Antigravity that make animations for reels, with no footage needed. You type `/map-route home to the gym, 2.8 km` and Antigravity writes the spec, renders the animation on your own computer and checks it against Instagram's safe area.
+23 skills for **Google Antigravity** that either **generate viral animations from scratch** (`/zach-d-films`, `/stick-figure`, `/kurzgesagt`, `/low-poly`, `/minecraft`, `/map-route`, etc.) or **edit raw talking-head & vertical videos like a pro editor** (`/pro-video-edit`, `/trial-reels`, `/behind-the-person`, `/explainer`, `/split-screen`, `/ranking-list`, `/storytelling`, and 5 photographic motion styles) — all rendered locally with HyperFrames, GSAP, three.js, Playwright, and FFmpeg.
 
 ## 🎬 60-Second Demo Video (Rendered Locally)
 
@@ -38,6 +38,29 @@ See them moving: **[novitckii.com/resources/animation-skills](https://novitckii.
 | `/dan-koe` | **Black-and-white line art.** One dot grows into a hairline tree that splits in two at every step, and the tips light up. | `One choice, then the next` |
 
 See them moving: **[novitckii.com/resources/animation-styles](https://novitckii.com/resources/animation-styles/)**
+
+### 🎬 Pro Raw-Video Editing Skills (12 skills — NEW)
+
+Edit any raw talking-head or vertical clip with silence removal, punch-in/smooth/Ken Burns/shake zooms, kinetic text animations, speaker cutouts, B-roll overlays, and word-synced captions:
+
+![Editing skills preview](docs/editing-skills.jpg)
+
+| Skill | What it edits |
+|---|---|
+| [`/pro-video-edit`](skills/pro-video-edit/SKILL.md) | **All-in-one pro video editor.** Auto-trims silence, adds punch-in / smooth / Ken Burns / shake zooms, kinetic text (`slam`, `slide_up`, `pop`, `typewriter`, rolling `stat`), B-roll overlays, word-synced captions (`bold_yellow`, `karaoke`, `tiktok_pop`), and music mixing. |
+| [`/trial-reels`](skills/trial-reels/SKILL.md) | Turns 1 clip into **3 visually distinct trial reels**: yellow title + karaoke, post-card header + punch-in zooms, and pixel-font stat frame. |
+| [`/behind-the-person`](skills/behind-the-person/SKILL.md) | **Graphics behind you.** Cuts out the speaker (RobustVideoMatting) and puts charts, screenshots, and big chest text behind you. |
+| [`/explainer`](skills/explainer/SKILL.md) | **Speaker at the bottom, visuals on top** with a rounded panel and head break-out. |
+| [`/split-screen`](skills/split-screen/SKILL.md) | **Classic half-and-half** tutorial with step badge, serif headline, and seam captions. |
+| [`/ranking-list`](skills/ranking-list/SKILL.md) | **Tier list on your chest** (S to F) synced to spoken words. |
+| [`/storytelling`](skills/storytelling/SKILL.md) | **Three image cards, title, and subtitle** over one continuous take. |
+| [`/shape-shift`](skills/shape-shift/SKILL.md) | Circular photographic match cuts above an established speaker. |
+| [`/picture-stack`](skills/picture-stack/SKILL.md) | Three image cards above the speaker, then one expands into focus. |
+| [`/scene-switch`](skills/scene-switch/SKILL.md) | Sharp photographic backgrounds change behind a continuous speaker cutout. |
+| [`/visual-notes`](skills/visual-notes/SKILL.md) | A complete image becomes a close-up of one meaningful detail. |
+| [`/orbit-reel`](skills/orbit-reel/SKILL.md) | Image cards orbit in 3D, passing behind and in front of the speaker. |
+
+> **Transcription:** Works with `GROQ_API_KEY` (fast Groq Whisper) **or 100% locally** via Parakeet ONNX (`-Voice` / `--voice`) or `faster-whisper` with zero API keys.
 
 ## Install
 
@@ -117,5 +140,7 @@ To add a quick skill, copy a folder like `skills/graph`, change `template.html` 
 - The free voice is [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) and the word timings come from NVIDIA's Parakeet through [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx). The models are downloaded at setup, not included here.
 - The fonts are Inter, Inter Tight, Poppins, JetBrains Mono, Montserrat and Lora, all under the SIL Open Font License 1.1 (see the `OFL-*.txt` files in `kit/fonts`).
 - `/zach-d-films` is named after the style of short it makes. It isn't affiliated with Zack D. Films.
+- [RobustVideoMatting](https://github.com/PeterL1n/RobustVideoMatting) by Shanchuan Lin et al. (GPL-3.0) powers `/behind-the-person`, `/explainer`, and `/scene-switch` speaker cutouts (downloaded at setup with `-Cutout` / `--cutout`, not included here).
+- Transcription uses Whisper on [Groq](https://groq.com) when `GROQ_API_KEY` is set, or falls back locally to Parakeet / `faster-whisper`.
 
-Made by [Artem Novitckii](https://novitckii.com). MIT licensed.
+Adapted and converted for **Google Antigravity** (combining & fixing both [artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills) and [artemnovitckii/claude-editing-skills](https://github.com/artemnovitckii/claude-editing-skills) by [Artem Novitckii](https://novitckii.com), MIT licensed).

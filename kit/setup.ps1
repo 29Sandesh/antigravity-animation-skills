@@ -1,7 +1,8 @@
 # Windows version of kit/setup.sh. Safe to run again.
-#   powershell -ExecutionPolicy Bypass -File kit\setup.ps1            # three.js + Playwright Chromium + GSAP
-#   powershell -ExecutionPolicy Bypass -File kit\setup.ps1 -Voice     # also kit\.venv + Kokoro voice + Parakeet word timings (~1 GB)
-param([switch]$Voice)
+#   powershell -ExecutionPolicy Bypass -File kit\setup.ps1            # three.js + Playwright + GSAP + editing kit (.venv)
+#   powershell -ExecutionPolicy Bypass -File kit\setup.ps1 -Voice     # also Kokoro voice + Parakeet word timings (~1 GB)
+#   powershell -ExecutionPolicy Bypass -File kit\setup.ps1 -Cutout    # also RobustVideoMatting speaker-cutout model
+param([switch]$Voice, [switch]$Cutout)
 $ErrorActionPreference = 'Stop'
 $KIT = $PSScriptRoot
 function Say($m) { Write-Host $m -ForegroundColor Cyan }
@@ -48,11 +49,18 @@ try {
   npx --yes hyperframes@0.8.34 --version 2>$null | Out-Null
 } finally { Pop-Location }
 
+$VPY = "$KIT\.venv\Scripts\python.exe"
+if (-not (Test-Path $VPY)) { Say 'making kit\.venv'; & $pyExe @pyArgs -m venv "$KIT\.venv" }
+& $VPY -m pip install -q --upgrade pip
+& $VPY -m pip install -q groq numpy pillow onnxruntime
+
+if ($Cutout) {
+  Say 'downloading the speaker-cutout matting model'
+  & $VPY -c "import sys; sys.path.insert(0, r'$KIT'); import cutout; cutout.model_path('mobilenetv3')"
+}
+
 if ($Voice) {
-  $VPY = "$KIT\.venv\Scripts\python.exe"
-  if (-not (Test-Path $VPY)) { Say 'making kit\.venv'; & $pyExe @pyArgs -m venv "$KIT\.venv" }
-  & $VPY -m pip install -q --upgrade pip
-  & $VPY -m pip install -q numpy scipy soundfile kokoro-onnx sherpa-onnx
+  & $VPY -m pip install -q scipy soundfile kokoro-onnx sherpa-onnx
   $M = "$KIT\models"; New-Item -ItemType Directory -Force $M | Out-Null
   Say 'downloading the voice and word-timing models (about 1 GB, once)'
   if (-not (Test-Path "$M\kokoro-v1.0.onnx")) { curl.exe -fL -o "$M\kokoro-v1.0.onnx" https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx }

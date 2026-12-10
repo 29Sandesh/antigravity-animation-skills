@@ -126,4 +126,22 @@ if [ "${1:-}" = "--voice" ] || [ "${1:-}" = "--stick" ]; then
     rm -rf "${M:?}/$P" && mv "$TMP/p/$P" "$M/$P"
   fi
 fi
+
+# Always ensure editing dependencies exist in kit/.venv (needed by /pro-video-edit and all talking-head editing skills)
+if [ ! -x "$KIT/.venv/bin/python" ]; then
+  VPY=""
+  for c in python3.12 python3.11 python3.13 python3.10 python3; do
+    if command -v "$c" >/dev/null 2>&1 && "$c" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' 2>/dev/null; then
+      VPY=$(command -v "$c"); break
+    fi
+  done
+  [ -n "$VPY" ] && "$VPY" -m venv "$KIT/.venv"
+fi
+if [ -x "$KIT/.venv/bin/python" ]; then
+  "$KIT/.venv/bin/python" -m pip install -q --timeout 30 --retries 5 groq numpy pillow onnxruntime
+  if [ "${1:-}" = "--cutout" ] || [ "${2:-}" = "--cutout" ]; then
+    say "downloading the speaker-cutout matting model"
+    "$KIT/.venv/bin/python" -c "import sys; sys.path.insert(0, '$KIT'); import cutout; cutout.model_path('mobilenetv3')"
+  fi
+fi
 say "ready"

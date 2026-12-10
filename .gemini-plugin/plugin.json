@@ -1,13 +1,13 @@
 {
   "name": "animation-skills",
-  "version": "1.1.0",
-  "description": "Eleven Claude Code skills that make animations for reels, no footage needed: low-poly, minecraft, zach-3d-films, kurzgesagt, dan-koe, zach-d-films, stick-figure, minimalistic-graphics, map-route, breakdown and graph. Rendered on your computer with HyperFrames, three.js and Playwright.",
+  "version": "1.2.0",
+  "description": "23 Google Antigravity skills for viral animations and pro raw-video editing: /pro-video-edit, /trial-reels, /behind-the-person, /explainer, /split-screen, /ranking-list, /storytelling, /shape-shift, /picture-stack, /scene-switch, /visual-notes, /orbit-reel, plus low-poly, minecraft, zach-3d-films, kurzgesagt, dan-koe, zach-d-films, stick-figure, minimalistic-graphics, map-route, breakdown and graph.",
   "author": {
     "name": "Artem Novitckii",
     "url": "https://novitckii.com"
   },
   "homepage": "https://novitckii.com/resources/animation-skills/",
-  "repository": "https://github.com/artemnovitckii/claude-animation-skills",
+  "repository": "https://github.com/29Sandesh/antigravity-animation-skills",
   "license": "MIT",
   "keywords": [
     "animation",
